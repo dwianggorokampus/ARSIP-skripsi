@@ -1,0 +1,71 @@
+=== ANALYSIS LOG: VIREN PEMPES DATASET ===
+
+### STEP 1: DATA LOADING
+
+Columns found: ['Tanggal', 'Jenis Item', 'Qty', 'Total', 'Waktu Input']
+
+Successfully loaded '../Dataset Viren Pempes.xlsx'. Initial shape: (1825, 5)
+
+Selected columns: ['Tanggal', 'Jenis Item', 'Qty', 'Total']
+
+### STEP 2: MISSING VALUE HANDLING
+
+Removed 571 rows where Qty was 0 or Item was invalid. New shape: (1254, 4)
+
+### STEP 3: OUTLIER DETECTION (DBSCAN)
+
+DBSCAN detected 2 outlier transactions (Label -1).
+
+Outlier transactions were removed. Final transaction count: 1252
+
+### STEP 4: FEATURE AGGREGATION
+
+Aggregated data into 5 items/objects (Rows).
+
+Features created: ['Qty_mean', 'Qty_sum', 'Qty_std', 'Qty_count', 'Total_mean', 'Total_sum']
+
+Data Preview:
+              Qty_mean  Qty_sum    Qty_std  Qty_count     Total_mean  Total_sum
+Jenis Item                                                                     
+L           118.738351  33128.0  44.636820        279  210261.648746   58663000
+M            45.615942  12590.0  25.654721        276   80757.246377   22289000
+S            23.736264   4320.0  16.362493        182   39618.131868    7210500
+XL           67.936567  18207.0  30.938257        268  156295.149254   41887100
+XXL          42.198381  10423.0  24.157956        247  108914.574899   26901900
+
+### STEP 5: PREPROCESSING & PCA
+
+Applied PCA. Reduced from 6 features to 2 components.
+
+Explained Variance Ratio: [0.91585061 0.07021245]
+
+### STEP 6: EVALUATION (ELBOW & SILHOUETTE)
+
+Generated Dendrogram saved to .\dendrogram.png
+
+Generated Elbow Method plot saved to .\elbow_method.png
+
+Calculating Silhouette Scores for k=2 to 4:
+
+  k=2: Silhouette Score = 0.3598
+
+  k=3: Silhouette Score = 0.2900
+
+  k=4: Silhouette Score = 0.2372
+
+Best k based on Silhouette Score: 2
+
+### STEP 7: INSIGHTS & INTERPRETATION
+
+Insights from Analysis:
+- The 5 distinct items were grouped into 2 clusters.
+- Cluster 1: Contains ['M', 'S', 'XL', 'XXL'].
+  (Average Mean Qty: 44.87)
+- Cluster 2: Contains ['L'].
+  (Average Mean Qty: 118.74)
+
+- Dendrogram Observation: The most similar items (merged first) are 'M' and 'XXL' with a distance of 0.7597.
+
+
+Final clustered data saved to .\hasil_clustering.csv
+

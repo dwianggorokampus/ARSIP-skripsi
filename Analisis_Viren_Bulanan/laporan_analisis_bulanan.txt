@@ -1,0 +1,53 @@
+=== OPTIMIZED MONTHLY ANALYSIS LOG: VIREN PEMPES DATASET ===
+
+### STEP 1: DATA LOADING
+
+Reading all sheets from Excel file...
+
+ - Loaded 'Tahun 2021' (Shape: (1825, 4))
+
+ - Loaded 'Tahun 2022' (Shape: (1820, 4))
+
+ - Loaded 'Tahun 2023' (Shape: (1825, 4))
+
+ - Loaded 'Tahun 2024' (Shape: (1293, 4))
+
+ - Loaded 'Tahun 2025' (Shape: (1432, 4))
+
+Total Combined Shape: (8195, 4)
+
+### STEP 2: PREPROCESSING
+
+Imputed 129 rows with NaN Qty using Mean (42.68).
+
+Aggregated Data Shape: (59, 5)
+
+### STEP 3: OPTIMIZATION LOOP
+
+Testing 12 configurations...
+
+### STEP 4: BEST STRATEGY SELECTED
+
+Winning Score: 0.5000 (k=2)
+
+Strategy Details:
+
+- 1. Imputation: Mean (applied globally to NaNs).
+
+- 2. Outlier Removal (Months): NO.
+
+- 3. Scaler: MinMaxScaler.
+
+- 4. PCA: YES.
+
+
+### STEP 5: INSIGHTS
+
+- Cluster 1 (19 Months)
+  Avg Profile: {'S': 195.68651021794804, 'M': 682.6697329221763, 'L': 1541.2631578947369, 'XL': 964.9832227042283, 'XXL': 706.8421052631579}
+- Cluster 2 (40 Months)
+  Avg Profile: {'S': 386.1098311817279, 'M': 1087.3920307845085, 'L': 2690.9670307845086, 'XL': 1642.2192154915588, 'XXL': 894.5260923535254}
+
+
+Final optimized analysis complete.
+

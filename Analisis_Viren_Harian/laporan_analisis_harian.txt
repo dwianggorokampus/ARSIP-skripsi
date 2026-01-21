@@ -1,0 +1,60 @@
+=== DAILY ANALYSIS LOG (HARIAN): VIREN PEMPES DATASET ===
+
+### STEP 1: DATA LOADING
+
+Reading all sheets from Excel file...
+
+ - Loaded 'Tahun 2021' (Shape: (1825, 4))
+
+ - Loaded 'Tahun 2022' (Shape: (1820, 4))
+
+ - Loaded 'Tahun 2023' (Shape: (1825, 4))
+
+ - Loaded 'Tahun 2024' (Shape: (1293, 4))
+
+ - Loaded 'Tahun 2025' (Shape: (1432, 4))
+
+Total Combined Shape: (8195, 4)
+
+### STEP 2: PREPROCESSING
+
+Imputed 129 rows with NaN Qty using Mean (42.68).
+
+Replaced 2112 rows with Qty=0 using Mean of non-zeros (57.52).
+
+Aggregated Data Shape (Days): (1661, 5)
+
+### STEP 3: OPTIMIZATION LOOP
+
+Testing 12 configurations...
+
+### STEP 4: BEST STRATEGY SELECTED
+
+Winning Score: 0.8102 (k=3)
+
+Strategy Details:
+
+- 1. Imputation: Mean (applied to NaNs and 0s).
+
+- 2. Outlier Removal (Days): YES (DBSCAN).
+
+- 3. Scaler: StandardScaler.
+
+- 4. PCA: YES.
+
+
+### STEP 5: INSIGHTS
+
+- Cluster 1 (301 Days)
+  Avg Dates Profile: {'S': 57.52443254537519, 'M': 57.540881498562065, 'L': 57.490885269024695, 'XL': 57.37950841671447, 'XXL': 57.43772912284529}
+  First 5 Dates: ['2021-01-01', '2021-01-03', '2021-01-10', '2021-01-17', '2021-01-18'] ...
+- Cluster 2 (25 Days)
+  Avg Dates Profile: {'S': 26.285863810890046, 'M': 27.44, 'L': 86.72, 'XL': 39.54097730181501, 'XXL': 23.961954603630016}
+  First 5 Dates: ['2021-01-07', '2021-08-19', '2021-08-20', '2021-08-25', '2021-11-05'] ...
+- Cluster 3 (60 Days)
+  Avg Dates Profile: {'S': 40.0559189848022, 'M': 40.087405424229196, 'L': 82.13496216969169, 'XL': 60.78920431996607, 'XXL': 41.89858922118962}
+  First 5 Dates: ['2021-02-05', '2021-05-28', '2021-06-29', '2021-08-14', '2021-08-21'] ...
+
+
+Final optimized daily analysis complete.
+
